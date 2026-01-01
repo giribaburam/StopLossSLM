@@ -1,0 +1,3 @@
+﻿ER VISITS: 200 (Copay )
+URGENT CARE: 10 (Copay )
+Total Plan Cost:  in ER claims.

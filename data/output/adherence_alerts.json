@@ -1,0 +1,32 @@
+{
+  "Diagnosis": {
+    "Multiple Sclerosis (MS)": {
+      "Medications": [
+        {
+          "Drug Name": "Copaxone",
+          "Dosage": "[insert dosage information]",
+          "Prescription Status": "Active",
+          "Refills Remaining": 0
+        }
+      ],
+      "Treatment Category": {
+        "Multiple Sclerosis (MS)": {
+          "Category": "Immune System Modifiers"
+        }
+      },
+      "Diagnostic Categories": [
+        "Neurological Disorders",
+        "Central Nervous System Diseases"
+      ]
+    }
+  },
+  "PBM LOG": {
+    "Copaxone": {
+      "Refills": {
+        "Last Refill Date": "[insert last refill date]",
+        "Time Since Last Refill": "90 days"
+      },
+      "Prescription Status": "No Refills in 90 Days"
+    }
+  }
+}

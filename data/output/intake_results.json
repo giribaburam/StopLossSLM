@@ -1,0 +1,12 @@
+{"claims": [
+  {
+    "claimant_id": "EE-100",
+    "total_paid": "30,000",
+    "diagnosis": "Chronic Kidney Disease"
+  },
+  {
+    "claimant_id": "SP-200",
+    "total_paid": "30,000",
+    "diagnosis": "Major Depressive Disorder"
+  }
+]}

@@ -1,0 +1,4 @@
+﻿GROUP: Acme Corp
+LOSS RATIO: 112%
+LARGE CLAIMS: 3 claimants over .
+TREND: Pharmacy spend increased 22% due to Specialty Rx.

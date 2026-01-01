@@ -1,0 +1,2 @@
+﻿DIAGNOSIS: Multiple Sclerosis (EE-123)
+PBM LOG: No refills for Copaxone in the last 90 days.

@@ -1,0 +1,3 @@
+﻿PROVIDER: City Surgery
+CLAIM 1: CPT 47562 (Gallbladder removal) - ,000
+CLAIM 2: CPT 47562 (Same date/patient) - ,000

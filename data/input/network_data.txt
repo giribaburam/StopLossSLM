@@ -1,0 +1,2 @@
+﻿EE-55 | Out-of-Network Hospital | Paid: ,000
+Note: In-Network rate for same zip code is ,000.

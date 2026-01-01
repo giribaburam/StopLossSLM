@@ -1,0 +1,3 @@
+﻿RETENTION: ,000
+CLAIMANT A: Total Paid ,000
+CLAIMANT B: Total Paid ,000

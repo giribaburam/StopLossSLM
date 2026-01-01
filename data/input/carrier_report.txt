@@ -1,0 +1,3 @@
+﻿CLAIMS LOG: Q4 2025
+CLAIMANT_ID: EE-100 | PAID: ,000 | DIAG: Chronic Kidney Disease
+CLAIMANT_ID: SP-200 | PAID: ,000  | DIAG: Major Depressive Disorder

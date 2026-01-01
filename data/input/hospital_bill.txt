@@ -1,0 +1,4 @@
+﻿HOSPITAL BILL: UB-04
+PROCEDURE: Appendectomy
+LINE ITEM: Guest Bed for Spouse - .00
+LINE ITEM: Aromatherapy Kit - .00
