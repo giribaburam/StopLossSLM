@@ -1,10 +1,25 @@
 import os
 import sys
+from pathlib import Path
 from tqdm import tqdm
-from utils.config import PATHS
+
+# --- 1. PROJECT ANCHORING ---
+# This line finds the root folder and tells Python to look there for imports
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# --- 2. ABSOLUTE IMPORTS ---
 from utils.config import PATHS, AI_CONFIG
-from utils.ai_client import ai  # This is now the neutral 'factory' instance
-import modules # Ensure this imports your __init__.py
+from utils.ai_client import ai_factory as ai
+import modules.intake
+import modules.gap_finder
+import modules.spd_audit
+import modules.adjudication
+import modules.renewal_narrative, modules.laser_id
+import modules.pbm_crosswalk, modules.competitor_scan, modules.trigger_monitor
+import modules.fwa_detector, modules.leakage_analysis, modules.plan_optimization
+import modules.endorsement_gen, modules.bordereau_gen, modules.nurse_summary
 
 # List of modules to execute
 all_modules = [
@@ -31,7 +46,7 @@ def run_all():
         module_name = module.__name__.split('.')[-1]
         
         # Update the description to show the CURRENT module being worked on
-        pbar.set_description(f"⚙️  Processing: {module_name}")
+        pbar.set_description(f"Processing: {module_name}")
         
         try:
             # The module internally uses the 'ai' instance from utils.ai_client

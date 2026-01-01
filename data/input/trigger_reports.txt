@@ -1,3 +1,4 @@
-﻿URGENT NOTIFICATION:
-Claimant SP-55 listed for Liver Transplant at Mayo Clinic.
-Estimated Cost: ,000.
+TRIGGER ALERT: NEW NICU ADMISSION
+PATIENT: CH-99 (Dependent) | DX: P07.02 (Extremely Low Birth Weight)
+CURRENT STATUS: Level IV NICU. 
+ESTIMATED COST: $15,000 per day. Projected total: $650,000+.

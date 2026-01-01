@@ -1,2 +1,6 @@
-﻿INCUMBENT: .00 PEPM | 12/12 Contract |  Deductible
-OUR PROPOSAL: .00 PEPM | 24/12 Contract |  Deductible
+INCUMBENT CARRIER: 
+Premium: $142.00 PEPM | Aggregating Specific: $100,000 | Contract: 12/12
+
+COMPETITOR QUOTE (CARRIER B):
+Premium: $138.50 PEPM | Aggregating Specific: $125,000 | Contract: 15/12
+Note: Competitor has a more restrictive 'Experimental' definition.

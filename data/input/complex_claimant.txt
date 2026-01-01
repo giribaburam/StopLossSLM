@@ -1,3 +1,5 @@
-﻿PATIENT: CH-9 | Neonatal Intensive Care
-30 days in NICU, Grade III Intraventricular Hemorrhage.
-Complex needs for discharge.
+CLINICAL REVIEW: SP-44 (Age 55)
+DIAGNOSIS: Stage III Pancreatic Cancer (C25.9).
+SUMMARY: Currently undergoing FOLFIRINOX chemotherapy. 
+Frequent hospitalizations for neutropenic fever. 
+Social Work involved for home health coordination.

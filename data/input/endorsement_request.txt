@@ -1,2 +1,4 @@
-﻿REQUEST: Add 'Green Energy LLC' as a subsidiary effective 01/01/2026.
-Policy: SL-100. All terms same.
+TO: Underwriting | FROM: Broker Services
+RE: Policy SL-8890 (Acme Corp)
+Please add the 'Midwest Sales Office' subsidiary to the schedule of covered locations.
+Effective: 12/01/2025. Census attached.

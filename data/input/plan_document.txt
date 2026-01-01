@@ -1,4 +1,3 @@
-﻿SECTION 12: EXCLUSIONS
-- Experimental procedures are excluded.
-- NOTE: Gene therapy is covered up to  if FDA approved.
-POLICY OVERLAP: Reinsurance excludes all Gene Therapy.
+STOP LOSS POLICY: Reimburses "Medically Necessary" transplants only.
+SPD LANGUAGE: "The plan covers all transplants if requested by the patient's PCP."
+RISK: SPD is significantly broader than Stop Loss policy. Employer has exposure.

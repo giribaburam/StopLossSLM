@@ -1,2 +1,3 @@
-﻿DIAGNOSIS: Multiple Sclerosis (EE-123)
-PBM LOG: No refills for Copaxone in the last 90 days.
+MEDICAL DATA: MBR-12 diagnosed with I10 (Essential Hypertension).
+PHARMACY DATA: Zero claims for antihypertensives (Lisinopril, etc.) in 6 months.
+CLINICAL GAP: Member is diagnosed but medically non-adherent. High risk for stroke.

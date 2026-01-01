@@ -1,3 +1,4 @@
-﻿ER VISITS: 200 (Copay )
-URGENT CARE: 10 (Copay )
-Total Plan Cost:  in ER claims.
+CURRENT DESIGN: $2,500 Deductible / 80% Coinsurance
+MEMBER IMPACT: 65% of the census reaches the $2,500 Out-of-Pocket limit by August.
+MODELING: Increasing Deductible to $3,500 would reduce fixed premiums by 8.4% 
+while only impacting 12% of the member population significantly.

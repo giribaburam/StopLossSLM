@@ -7,7 +7,14 @@ from pathlib import Path
 from utils.ai_client import get_ai_client, ai
 from utils.config import PATHS, AI_CONFIG
 import modules
+import re # JSON Robustness
 
+
+def clean_json_string(raw_content):
+    """Removes markdown backticks and whitespace from AI responses."""
+    # This regex finds text inside ```json {data} ``` or ``` {data} ```
+    clean_text = re.sub(r"```(?:json)?\n?([\s\S]*?)\n?```", r"\1", raw_content)
+    return clean_text.strip()
 
 # 1. Page Configuration
 st.set_page_config(page_title="Stop Loss AI Workbench", layout="wide")
@@ -30,6 +37,11 @@ if st.sidebar.button("Update Engine"):
     
     # 2. Update the global 'ai' variable inside the utils.ai_client module
     utils.ai_client.ai = new_client
+
+    # 3. CRITICAL: Update the factory's internal clients so modules like Intake 
+    # start using the new model too!
+    utils.ai_client.ai_factory.llm = new_client
+    utils.ai_client.ai_factory.slm = new_client # Or keep local if preferred
     
     st.sidebar.success(f"Engine updated to {provider.upper()} | Model: {model_name}")
 
@@ -89,12 +101,15 @@ with tabs[1]:
             
             # Display based on format
             if selected_file.endswith(".json"):
-                data = json.loads(content)
+                # Clean the content before parsing
+                sanitized_content = clean_json_string(content)
+                data = json.loads(sanitized_content)
                 st.json(data)
             else:
                 st.markdown(content)
         except Exception as e:
             st.error(f"Could not read file: {e}")
+            st.code(content) # Show raw content to debug
 
 with tabs[2]:
     st.header("Input File Diagnostic")

@@ -1,2 +1,7 @@
-﻿DISCLOSURE FORM: No high-cost claimants reported.
-CLAIMS FEED: Claimant EE-999 has paid claims of ,000 for Oncology.
+[UNDERWRITING DISCLOSURE FORM - SIGNED 01/01/2025]
+Reported High-Cost Claimants: NONE
+Reported Pendings: NONE
+
+[ACTUAL CLAIMS ADVICE - AS OF 10/2025]
+Claimant EE-505 (Age 42) has incurred $142,000 in claims for Hemophilia (DX: D66).
+Note: This condition is chronic and was present prior to the disclosure date but not reported.

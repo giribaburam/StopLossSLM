@@ -1,50 +1,69 @@
+import os
 import ollama
-from openai import OpenAI  # pip install openai
-import logging
-import sys
+from openai import OpenAI, OpenAIError
+from dotenv import load_dotenv
 
-# Standardized Interface
-class BaseAIProvider:
-    def ask(self, prompt, system_role, is_json=False):
-        print(f"--- DEBUG: Sending request to model: {self.model_name} ---")
-        raise NotImplementedError
+load_dotenv()
 
-# Provider 1: Ollama (Local SLM)
-class OllamaProvider(BaseAIProvider):
-    def ask(self, prompt, system_role="You are a helpful assistant", is_json=False):
-        response = ollama.chat(
-            model=self.model_name,
-            messages=[{'role': 'system', 'content': system_role}, {'role': 'user', 'content': prompt}],
-            format="json" if is_json else None
-        )
-        return response['message']['content']
+class AIFactory:
+    def __init__(self):
+        self.openai_key = os.getenv("OPENAI_API_KEY")
+        
+        # Determine if we have a valid-looking key
+        if self.openai_key and self.openai_key.startswith("sk-"):
+            print("OpenAI Key found. Using GPT-4o for Reasoning.")
+            self.mapping_client = OpenAIProvider(model_name="gpt-4o")
+        else:
+            print("OpenAI Key NOT found. Falling back to local Ollama for Reasoning.")
+            # Fallback: Use the local model even for the 'Mapping' step
+            self.mapping_client = OllamaProvider(model_name="llama3.2")
+        
+        # Formatting is always handled by local SLM to save costs
+        self.formatting_client = OllamaProvider(model_name="llama3.2")
 
-# Provider 2: OpenAI Compatible (LM Studio, LocalAI, or actual OpenAI)
-class OpenAICompatibleProvider(BaseAIProvider):
-    def __init__(self, base_url, api_key, model_name):
-        self.client = OpenAI(base_url=base_url, api_key=api_key)
+    def get_mapping_client(self):
+        return self.mapping_client
+
+    def get_formatting_client(self):
+        return self.formatting_client
+
+# Keep the provider classes below the factory or in the same file
+class OllamaProvider:
+    def __init__(self, model_name):
+        self.model_name = model_name
+
+    def ask(self, prompt, system_role="Assistant", is_json=False):
+        try:
+            response = ollama.chat(
+                model=self.model_name,
+                messages=[{'role': 'system', 'content': system_role}, {'role': 'user', 'content': prompt}],
+                format="json" if is_json else None
+            )
+            return response['message']['content']
+        except Exception as e:
+            return f"Local Ollama Error: {e}"
+
+class OpenAIProvider:
+    def __init__(self, model_name):
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
         self.model_name = model_name
 
     def ask(self, prompt, system_role, is_json=False):
-        response = self.client.chat.completions.create(
-            model=self.model_name,
-            messages=[{"role": "system", "content": system_role}, {"role": "user", "content": prompt}],
-            response_format={"type": "json_object"} if is_json else None
-        )
-        return response.choices[0].message.content
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model_name,
+                messages=[{"role": "system", "content": system_role}, {"role": "user", "content": prompt}],
+                response_format={"type": "json_object"} if is_json else None
+            )
+            return response.choices[0].message.content
+        except OpenAIError as e:
+            print(f"OpenAI API Error: {e}. Falling back to local model for this request...")
+            # Runtime Fallback: If the API call fails (e.g., billing issue)
+            fallback = OllamaProvider(model_name="llama3.2")
+            return fallback.ask(prompt, system_role, is_json)
 
-# --- THE FACTORY ---
-def get_ai_client(provider_type="ollama", model="llama3.2"):
-    if provider_type == "ollama":
-        client = OllamaProvider()
-        client.model_name = model
-        return client
-    elif provider_type == "lm_studio":
-        return OpenAICompatibleProvider(base_url="http://localhost:1234/v1", api_key="lm-studio", model_name=model)
-    elif provider_type == "openai":
-        return OpenAICompatibleProvider(base_url=None, api_key="YOUR_KEY", model_name=model)
-    else:
-        raise ValueError(f"Unknown provider: {provider_type}")
-
-# Initialize based on global setting
-ai = get_ai_client(provider_type="ollama", model="llama3.2")
+# Initialize global factory
+ai_factory = AIFactory()
+# Create a neutral 'ai' instance that modules can use directly
+# This gives the modules the .ask() method they are looking for
+ai = ai_factory.get_mapping_client()

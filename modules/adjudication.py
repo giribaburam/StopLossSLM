@@ -1,3 +1,4 @@
+# Import the factory instance from your client
 from utils.ai_client import ai
 from utils.config import PATHS
 

@@ -1,3 +1,5 @@
-﻿PROVIDER: City Surgery
-CLAIM 1: CPT 47562 (Gallbladder removal) - ,000
-CLAIM 2: CPT 47562 (Same date/patient) - ,000
+NPI: 1234567890 (DR. SMITH) | PATIENT: EE-10
+10/01/2025: CPT 99214 (Level 4 Office Visit) - $250.00
+10/01/2025: CPT 99214 (Level 4 Office Visit) - $250.00 (DUPLICATE)
+10/01/2025: CPT 99214 (Level 4 Office Visit) - $250.00 (TRIPLICATE)
+PATTERN ALERT: Potential duplicate billing detected for same service date.

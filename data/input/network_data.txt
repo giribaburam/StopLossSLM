@@ -1,2 +1,4 @@
-﻿EE-55 | Out-of-Network Hospital | Paid: ,000
-Note: In-Network rate for same zip code is ,000.
+MEMBER: EE-40 | ZIP: 60601 (Chicago)
+SERVICE: Knee MRI | PROVIDER: OUT-OF-NETWORK IMAGING | PAID: $3,200.00
+AVAILABLE IN-NETWORK: CHICAGO RADIOLOGY (1.2 miles away) | AVG COST: $950.00
+LEAKAGE IMPACT: $2,250.00 lost savings.

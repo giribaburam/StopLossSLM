@@ -1,3 +1,6 @@
-﻿CLAIMANT: EE-77 | AGE: 45
-HISTORY: Jan-Mar  spend for Dialysis.
-PROGNOSIS: Permanent condition, requires 3x weekly treatment.
+CLAIMANT: EE-77 | AGE: 48 | DX: J44.9 (COPD)
+HISTORY: 
+02/2025: Inpatient admission (3 days) for acute exacerbation.
+06/2025: ER visit for respiratory distress.
+08/2025: Maintenance meds increased; home oxygen therapy initiated.
+PROGNOSIS: High risk for readmission. Actuarial recommendation: $75,000 Specific Laser.

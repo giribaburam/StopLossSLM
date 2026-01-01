@@ -1,4 +1,4 @@
-﻿GROUP: Acme Corp
-LOSS RATIO: 112%
-LARGE CLAIMS: 3 claimants over .
-TREND: Pharmacy spend increased 22% due to Specialty Rx.
+GROUP: GLOBAL TECH INC | RENEWAL DATE: 01/01/2026
+EXPERIENCE: 118% Paid-to-Premium Ratio.
+DRIVERS: One $450k NICU claim and two $100k+ Dialysis claimants.
+NARRATIVE: A 15.5% increase is required to offset high-cost chronic persistence.
